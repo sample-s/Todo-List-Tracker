@@ -1,0 +1,12 @@
+@import "tailwindcss";
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: #111214; color: #f4f4f5; font-family: Arial, Helvetica, sans-serif; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #8b7cf6; color: white; }
+.board-scroll { scrollbar-width: thin; scrollbar-color: #393a40 transparent; }
+.task-card { transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease; }
+.task-card:hover { border-color: #55515f; background: #242428; box-shadow: 0 8px 24px #0003; }
+.column-textarea { resize: vertical; min-height: 82px; }
