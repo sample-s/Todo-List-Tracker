@@ -65,9 +65,8 @@ function TaskCard({
       style={{ transform: CSS.Transform.toString(transform), transition }}
       {...attributes}
       {...listeners}
-      className={`task-card group cursor-grab rounded-xl border border-[#34353b] bg-[#1d1e22] p-3.5 transition-colors hover:border-[#555660] active:cursor-grabbing ${
-        isDragging ? "opacity-30" : ""
-      }`}
+      className={`task-card group cursor-grab rounded-xl border border-[#34353b] bg-[#1d1e22] p-3.5 active:cursor-grabbing ${isDragging ? "opacity-30" : ""
+        }`}
     >
       <div className="flex items-start gap-2.5">
         <span
@@ -77,7 +76,7 @@ function TaskCard({
           <GripVertical size={16} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="break-words text-[14px] leading-5 text-[#e8e8eb]">
+          <p className="wrap-break-word text-sm leading-5 text-[#e8e8eb]">
             {task.title}
           </p>
           <p
@@ -129,7 +128,7 @@ function TaskCardPreview({ task }: { task: Task }) {
       <div className="flex items-start gap-2.5">
         <GripVertical size={16} className="mt-0.5 shrink-0 text-[#aaa0dc]" />
         <div className="min-w-0 flex-1">
-          <p className="break-words text-[14px] leading-5 text-[#f1efff]">
+          <p className="wrap-break-word text-sm leading-5 text-[#f1efff]">
             {task.title}
           </p>
           <p className="mt-2 text-[11px] text-[#9691a8]">
@@ -166,7 +165,7 @@ function Column({
 
   return (
     <section
-      className="flex min-h-[430px] min-w-[225px] flex-1 flex-col"
+      className="flex min-h-107.5 min-w-56.25 flex-1 flex-col"
       aria-label={`${column.label} tasks`}
     >
       <div className="mb-4 flex items-center justify-between px-0.5">
@@ -192,11 +191,10 @@ function Column({
 
       <div
         ref={setNodeRef}
-        className={`min-h-[150px] flex-1 space-y-2 rounded-xl border border-dashed p-2 transition ${
-          isOver
+        className={`min-h-37.5 flex-1 space-y-2 rounded-xl border border-dashed p-2 transition ${isOver
             ? "border-[#a99af7] bg-[#8b7cf612]"
             : "border-transparent bg-[#17181b]/55"
-        }`}
+          }`}
       >
         <SortableContext
           items={tasks.map((task) => task.id)}
@@ -212,7 +210,7 @@ function Column({
           ))}
         </SortableContext>
         {tasks.length === 0 && (
-          <div className="flex h-24 items-center justify-center text-[12px] text-[#64666f]">
+          <div className="flex h-24 items-center justify-center text-xs text-[#64666f]">
             Drop tasks here
           </div>
         )}
@@ -507,7 +505,7 @@ export default function Kanban({ userId, email, onLogout }: Props) {
     <main className="min-h-screen bg-[#111214] text-[#f4f4f5]">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#292a2f] bg-[#151619] px-6 py-4 md:px-9">
         <div className="flex items-center gap-3">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#a99af7] to-[#6f60c9] text-lg font-bold text-white shadow-lg shadow-violet-900/20">
+          <div className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-[#a99af7] to-[#6f60c9] text-lg font-bold text-white shadow-lg shadow-violet-900/20">
             K
           </div>
           <div>
@@ -569,7 +567,7 @@ export default function Kanban({ userId, email, onLogout }: Props) {
         >
           <div className="board-scroll flex items-start gap-4 overflow-x-auto pb-5 xl:gap-5">
             {COLUMNS.map((column) => (
-              <div key={column.id} className="flex min-w-[225px] flex-1">
+              <div key={column.id} className="flex min-w-56.25 flex-1">
                 <Column
                   column={column}
                   tasks={visibleTasks.filter(
@@ -585,7 +583,7 @@ export default function Kanban({ userId, email, onLogout }: Props) {
           </div>
           <DragOverlay dropAnimation={null}>
             {activeTask ? (
-              <div className="w-[260px]">
+              <div className="w-65">
                 <TaskCardPreview task={activeTask} />
               </div>
             ) : null}
